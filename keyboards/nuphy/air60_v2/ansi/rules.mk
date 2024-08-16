@@ -8,3 +8,5 @@ UART_DRIVER_REQUIRED = yes
 CUSTOM_MATRIX = lite
 SRC += matrix.c
 
+SRC += bryclee.c
+# REPEAT_KEY_ENABLE = yes

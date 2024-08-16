@@ -86,3 +86,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 #define RGB_MATRIX_DISABLE_KEYCODES
 // #define RGB_MATRIX_SOLID_REACTIVE_GRADIENT_MODE
+
+#define QUICK_TAP_TERM 70
+#define TAPPING_TERM 200
