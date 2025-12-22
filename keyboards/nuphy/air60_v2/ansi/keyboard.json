@@ -19,7 +19,7 @@
         "rgb_matrix": true
     },
     "caps_word": {
-        "double_tap_shift_turns_on": true,
+        "double_tap_shift_turns_on": false,
         "enabled": true,
         "idle_timeout": 5000
     },
