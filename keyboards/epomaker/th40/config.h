@@ -68,3 +68,8 @@
 #define LED_BLE_3_INDEX 15      // 'D' key position
 #define LED_2P4G_INDEX 16       // 'F' key position
 #define LED_USB_INDEX 17        // 'G' key position
+
+// User Customization: Enable connection indicator LED
+// This makes the dedicated connection LED (LED_CONNECTION_INDEX) light up
+// according to the current connection mode (e.g., Blue for BLE, White for USB).
+#define LED_CONNECTION_INDICATOR_ENABLE 1

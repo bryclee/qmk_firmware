@@ -392,6 +392,9 @@ bool kb_rgb_matrix_indicators_common(uint8_t led_min, uint8_t led_max) {
 
     // Show temporary mode/battery indicators when triggered
     if (User_Key_Batt_Num_Show || Show_Mode_Indicator) {
+        // Turn all LEDs off first to isolate the indicator
+        rgb_matrix_driver_set_color_all(0, 0, 0);
+
         // Reuse the connection mode indicator function
         kb_show_current_connection_mode();
 

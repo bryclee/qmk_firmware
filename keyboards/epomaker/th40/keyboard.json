@@ -39,6 +39,10 @@
         "consolekey": true,
         "rgb_matrix": true
     },
+    "caps_word": {
+        "enabled": true,
+        "double_tap_shift_turns_on": true
+    },
     "rgb_matrix": {
         "driver": "custom",
         "animations": {
