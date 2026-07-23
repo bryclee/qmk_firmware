@@ -43,6 +43,14 @@
         "enabled": true,
         "double_tap_shift_turns_on": true
     },
+    "tapping": {
+        "term": 150,
+        "flow_tap_term": 50,
+        "permissive_hold": true
+    },
+    "oneshot": {
+        "timeout": 500
+    }, 
     "rgb_matrix": {
         "driver": "custom",
         "animations": {

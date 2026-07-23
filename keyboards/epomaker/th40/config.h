@@ -35,6 +35,7 @@
 #endif
 
 #define DYNAMIC_KEYMAP_EEPROM_MAX_ADDR 1151
+#define DYNAMIC_KEYMAP_LAYER_COUNT 5
 #define EEPROM_SIZE 1152
 #define FEE_PAGE_SIZE (0x200)
 #define FEE_PAGE_COUNT (8)
@@ -73,3 +74,4 @@
 // This makes the dedicated connection LED (LED_CONNECTION_INDEX) light up
 // according to the current connection mode (e.g., Blue for BLE, White for USB).
 #define LED_CONNECTION_INDICATOR_ENABLE 1
+#define QUICK_TAP_TERM 100
