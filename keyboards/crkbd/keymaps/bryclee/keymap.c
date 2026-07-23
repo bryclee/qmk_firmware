@@ -41,67 +41,52 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
        LT(ADJUST,KC_TAB),    KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                         KC_Y,    KC_U,    KC_I,    KC_O,   KC_P,  KC_BSPC,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      MT(MOD_LCTL,KC_ESC),    KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                         KC_H,    KC_J,    KC_K,    KC_L, KC_SCLN, KC_QUOT,
+      LT(NAV,KC_ESC),    LCTL_T(KC_A),    LGUI_T(KC_S),    LALT_T(KC_D),    LSFT_T(KC_F),    KC_G,                         KC_H,    RSFT_T(KC_J),    RALT_T(KC_K),    RGUI_T(KC_L), RCTL_T(KC_SCLN), KC_MINS,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
       QK_REP,    KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,                         KC_N,    KC_M, KC_COMM,  KC_DOT, KC_SLSH,  CW_TOGG,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          TG(HMR_QWERTY), MO(NAV),  KC_SPC,     KC_ENT, MO(SYMBOL), TG(NUMPAD)
+                                          DF(ALT_LAYOUT), MO(SYMBOL), OSM(MOD_LSFT),      KC_ENT, KC_SPC, TG(NUMPAD)
                                       //`--------------------------'  `--------------------------'
   ),
 
-  [HMR_QWERTY] = LAYOUT_split_3x6_3(
-       _______,   _______,    _______,    _______,    _______,    _______,                         _______,    _______,    _______,    _______,   _______,  KC_BSPC,
-  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, LCTL_T(KC_A), LGUI_T(KC_S), LALT_T(KC_D), LSFT_T(KC_F),    _______,                         _______, RSFT_T(KC_J), RALT_T(KC_K), RGUI_T(KC_L), RCTL_T(KC_SCLN), _______,
-  //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______,    _______,    _______,    _______,    _______,    _______,                         _______,    _______, _______,  _______, _______,  _______,
-  //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          _______, MO(NAV),  _______,     _______, MO(SYMBOL), _______
-          ),
-
-
   [ALT_LAYOUT] = LAYOUT_split_3x6_3(
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-       LT(ADJUST,KC_GRAVE),   KC_SEMICOLON,    KC_U,    KC_O,    KC_F,    KC_J,                         KC_Q,    KC_K,    KC_L,    KC_R,   KC_V,  KC_SLASH,
+       LT(ADJUST,KC_TAB),   KC_Z,    KC_P,    KC_D,    KC_W,    KC_G,                         KC_Q,    KC_J,    KC_U,    KC_A,   KC_I,  KC_BSPC,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      MT(MOD_LCTL,KC_ESC), LCTL_T(KC_E), LGUI_T(KC_I), LALT_T(KC_A), LSFT_T(KC_C),    KC_Y,                         KC_D, RSFT_T(KC_H), RALT_T(KC_T), RGUI_T(KC_N), RCTL_T(KC_S), KC_MINS,
+      LT(NAV,KC_ESC), LCTL_T(KC_R), LGUI_T(KC_N), LALT_T(KC_T), LSFT_T(KC_S),    KC_Y,                         KC_M, RSFT_T(KC_H), RALT_T(KC_E), RGUI_T(KC_O), RCTL_T(KC_SCLN), KC_QUOT,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      /* QK_REP,    KC_QUOT, KC_COMM,    KC_DOT,    KKC_QUOT,    C_P,    KC_G,                         KC_B,    KC_M, KC_W,  KC_X, KC_Z,  CW_TOGG, */
-      // original gust below, attempting to mod for col stag keyboard
-      QK_REP,    KC_COMM,    KC_DOT,    KC_P,    KC_G,    KC_QUOT,                         KC_B,    KC_M, KC_W,  KC_X, KC_Z,  CW_TOGG,
+      QK_REP,    KC_X,    KC_B,    KC_K,    KC_C,    KC_V,                         KC_F,    KC_L, KC_COMM,  KC_DOT, KC_SLASH,  CW_TOGG,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          DF(QWERTY), LT(NAV, KC_TAB),  KC_SPC,     LT(NUMPAD, KC_ENT), LT(SYMBOL, KC_BSPC), KC_DELETE
+                                          DF(QWERTY), MO(SYMBOL), OSM(MOD_LSFT),      KC_ENT, KC_SPC, TG(NUMPAD)
                                       //`-----------MOMO---------------'  `--------------------------'
   ),
 
   [NAV] = LAYOUT_split_3x6_3(
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-      /* KC_TAB,   KC_ESC,  KC_TAB,  QK_REP, QK_AREP, XXXXXXX,                      XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, KC_BSPC, _______, */
-      SW_WIN,    KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                         KC_6,    KC_7,    KC_8,    KC_9,    KC_0, _______,
+      XXXXXXX, SW_SWIN, SW_SCTAB, SW_CTAB, SW_WIN, XXXXXXX,                         MS_LEFT,    MS_DOWN,    MS_UP,    MS_RGHT,    XXXXXXX, _______,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      KC_ESC, OS_CTRL, OS_GUI, OS_ALT, OS_SHFT, KC_TAB,                      KC_LEFT, KC_DOWN,   KC_UP, KC_RIGHT, KC_BSPC, KC_ENT,
+      XXXXXXX, KC_LCTL, KC_LGUI, KC_LALT, KC_LSFT, XXXXXXX,                      KC_LEFT, KC_DOWN,   KC_UP, KC_RGHT, KC_BSPC, KC_ENT,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      KC_LSFT, SW_SWIN, XXXXXXX, SW_SCTAB, SW_CTAB, QK_AREP,                      KC_HOME, KC_PGDN, KC_PGUP, KC_END, KC_DEL, KC_INS,
+      QK_AREP, XXXXXXX, XXXXXXX, MS_WHLU, MS_WHLD, XXXXXXX,                      KC_HOME, KC_PGDN, KC_PGUP, KC_END, KC_DEL, KC_INS,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          _______, _______,  _______,     _______, _______, LLOCK
+                                          _______, _______,  _______,     MS_BTN1, _______, LLOCK
                                       //`--------------------------'  `--------------------------'
   ),
 
   [SYMBOL] = LAYOUT_split_3x6_3(
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-      _______, KC_EXLM,   KC_AT, KC_HASH,  KC_DLR, KC_PERC,                      KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, _______,
+      KC_GRAVE, KC_1,   KC_2, KC_3,  KC_4, KC_5,                      KC_6, KC_7, KC_8, KC_9, KC_0, _______,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, KC_GRV, KC_EQL, KC_LBRC, KC_RBRC, KC_BSLS,                      XXXXXXX,  OS_SHFT, OS_ALT, OS_GUI, OS_CTRL,  KC_DQUO,
+      _______, LCTL_T(KC_SCLN), LGUI_T(KC_EQUAL), KC_LALT, KC_LSFT, KC_BSLS,                      KC_QUOTE, RSFT_T(KC_LBRC), RALT_T(KC_RBRC), LGUI_T(KC_MINS), KC_RCTL,  XXXXXXX,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-      _______, KC_TILD, KC_PLUS, KC_LCBR, KC_RCBR, KC_PIPE,                      KC_UNDS, KC_MINS, KC_LT, KC_GT, KC_QUES, _______,
+      KC_LSFT, KC_COLN, KC_PLUS, XXXXXXX, XXXXXXX, XXXXXXX,                      KC_DQUO, KC_LCBR, KC_RCBR, KC_UNDS, XXXXXXX, _______,
   //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
-                                          _______, _______,  KC_SPC,     _______, _______, _______
+                                          _______, _______,  _______,     _______, _______, _______
                                       //`--------------------------'  `--------------------------'
   ),
 
   [MOUSE] = LAYOUT_split_3x6_3(
   //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-      /* XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                      KC_MS_WH_LEFT, KC_MS_WH_DOWN, KC_MS_WH_UP, KC_MS_WH_RIGHT, XXXXXXX, XXXXXXX, */
       _______,    KC_F1,    KC_F2,    KC_F3,    KC_F4,    KC_F5,                         KC_F6,    KC_F7,    KC_F8,    KC_F9,    KC_F10, _______,
   //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
       XXXXXXX, OS_CTRL, OS_GUI, OS_ALT, OS_SHFT, XXXXXXX,                      MS_LEFT, MS_DOWN, MS_UP, MS_RGHT, KC_F11, XXXXXXX,
@@ -149,21 +134,21 @@ enum combos {
 };
 uint16_t COMBO_LEN = COMBO_LENGTH;
 
-const uint16_t PROGMEM mins_combo[] = {KC_O, KC_P, COMBO_END};
-const uint16_t PROGMEM unds_combo[] = {KC_I, KC_P, COMBO_END};
-const uint16_t PROGMEM ent_combo[]  = {KC_SCLN, KC_QUOT, COMBO_END};
+// const uint16_t PROGMEM mins_combo[] = {KC_O, KC_P, COMBO_END};
+// const uint16_t PROGMEM unds_combo[] = {KC_I, KC_P, COMBO_END};
+// const uint16_t PROGMEM ent_combo[]  = {KC_SCLN, KC_QUOT, COMBO_END};
 /* const uint16_t PROGMEM bspc_combo[] = {KC_I, KC_O, COMBO_END}; */
 /* const uint16_t PROGMEM esc_combo[]  = {KC_Q, KC_W, COMBO_END}; */
 /* const uint16_t PROGMEM tab_combo[]  = {KC_W, KC_E, COMBO_END}; */
-const uint16_t PROGMEM arep_combo[] = {QK_REP, KC_Z, COMBO_END};
+// const uint16_t PROGMEM arep_combo[] = {QK_REP, KC_Z, COMBO_END};
 
 combo_t key_combos[] = {
-    [CB_MINS] = COMBO(mins_combo, KC_MINS),
-    [CB_UNDS] = COMBO(unds_combo, KC_UNDS),
-    [CB_ENT]  = COMBO(ent_combo, KC_ENT),
+    // [CB_MINS] = COMBO(mins_combo, KC_MINS),
+    // [CB_UNDS] = COMBO(unds_combo, KC_UNDS),
+    // [CB_ENT]  = COMBO(ent_combo, KC_ENT),
     /* [CB_BSPC] = COMBO(bspc_combo, KC_BSPC), [CB_TAB] = COMBO(tab_combo, KC_TAB), */
     /* [CB_ESC] = COMBO(esc_combo, KC_ESC), */
-    [CB_AREP] = COMBO(arep_combo, QK_AREP),
+    // [CB_AREP] = COMBO(arep_combo, QK_AREP),
 };
 
 // uint16_t get_combo_term(uint16_t index, combo_t *combo) {
@@ -506,11 +491,13 @@ void suspend_power_down_user(void) {
 
 layer_state_t default_layer_state_set_user(layer_state_t state) {
 #ifdef RGBLIGHT_LAYERS
+  // Commented out because LED unstable
     /* if (layer_state_cmp(state, colemak)) { */
     /*     rgblight_mode_noeeprom(rgblight_mode_rainbow_swirl + 4); */
     /* } else if (layer_state_cmp(state, qwerty)) { */
     /*     rgblight_mode_noeeprom(rgblight_mode_rainbow_mood + 2); */
     /* } */
+    rgblight_set_layer_state(L_GAME, layer_state_cmp(state, ALT_LAYOUT));
 #endif
 
     return state;
@@ -536,7 +523,6 @@ layer_state_t layer_state_set_user(layer_state_t state) {
     rgblight_set_layer_state(L_NAV, layer_state_cmp(state, NAV));
     rgblight_set_layer_state(L_SYM, layer_state_cmp(state, SYMBOL));
     rgblight_set_layer_state(L_ADJUST, layer_state_cmp(state, ADJUST));
-    rgblight_set_layer_state(L_GAME, layer_state_cmp(state, HMR_QWERTY) || layer_state_cmp(state, ALT_LAYOUT));
 #endif
 
     state = update_tri_layer_state(state, NAV, SYMBOL, MOUSE);
@@ -558,11 +544,11 @@ void caps_word_set_user(bool active) {
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_keycode) {
     if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
-        // switch (keycode) {
-        //     case RSFT_T(KC_H):
-        //     case LSFT_T(KC_C):
-        //         return 0;
-        // }
+        switch (keycode) {
+            case RSFT_T(KC_H):
+            case LSFT_T(KC_C):
+                return FLOW_TAP_TERM - 35;
+        }
         switch (prev_keycode) {
             case KC_SPC:
                 return FLOW_TAP_TERM - 25;

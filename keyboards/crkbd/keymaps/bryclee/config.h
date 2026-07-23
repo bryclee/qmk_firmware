@@ -44,8 +44,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #    define RGBLIGHT_MAX_LAYERS 10
 // #define RGBLIGHT_WAKEUP_ANIMATION
 // #define SPLIT_TRANSACTION_IDS_USER USER_SYNC_ANIM
-#    define RGBLIGHT_DEFAULT_SAT 191
-#    define RGBLIGHT_DEFAULT_HUE 80
+#    define RGBLIGHT_DEFAULT_SAT 174
+#    define RGBLIGHT_DEFAULT_HUE 70
 // #    define RGBLIGHT_DEFAULT_VAL 86
 
 #    define RGBLIGHT_LAYERS_RETAIN_VAL
@@ -99,14 +99,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // #define DYNAMIC_KEYMAP_LAYER_COUNT 8 // only needed for Via
 
 #define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
-#define BOTH_SHIFTS_TURNS_ON_CAPS_WORD
 
 #define COMBO_ONLY_FROM_LAYER QWERTY
 #define COMBO_TERM 30
 // #define COMBO_TERM_PER_COMBO
 #define PERMISSIVE_HOLD
-#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
 /* #define TAPPING_FORCE_HOLD */
-#define TAPPING_TERM 200
-#define QUICK_TAP_TERM 70
-#define FLOW_TAP_TERM 70
+#define TAPPING_TERM 150
+#define QUICK_TAP_TERM 90
+#define FLOW_TAP_TERM 100

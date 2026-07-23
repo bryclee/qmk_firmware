@@ -1,6 +1,14 @@
 #pragma once
 
-enum crkbd_layers { QWERTY, HMR_QWERTY, ALT_LAYOUT = 0, NAV, SYMBOL, MOUSE, ADJUST, NUMPAD };
+enum crkbd_layers {
+  ALT_LAYOUT = 0,
+  QWERTY,
+  NAV, 
+  SYMBOL,
+  MOUSE,
+  ADJUST,
+  NUMPAD
+};
 enum custom_keycodes {
     SW_WIN = QK_USER,
     SW_SWIN,
