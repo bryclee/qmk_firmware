@@ -500,11 +500,18 @@ void rf_led_show(void) {
 
     set_side_rgb(LEFT_SIDE + SYS_MARK, current_rgb.r, current_rgb.g, current_rgb.b);
 
-    // light up corresponding BT/RF key
-    if (dev_info.link_mode <= LINK_BT_3) {
-        uint8_t my_pos = dev_info.link_mode == LINK_RF_24 ? 4 : dev_info.link_mode;
-        rgb_required = 1;
-        rgb_matrix_set_color(led_idx.KC_TAB + my_pos, current_rgb.r, current_rgb.g, current_rgb.b);
+    // light up corresponding BT/RF key and turn off all other keys
+    if (dev_info.link_mode <= LINK_BT_3 && led_idx.KC_TAB != UINT8_MAX) {
+        uint8_t my_pos   = dev_info.link_mode == LINK_RF_24 ? 4 : dev_info.link_mode;
+        uint8_t conn_led = led_idx.KC_TAB + my_pos;
+        rgb_required     = 1;
+
+        for (uint8_t i = 0; i < SIDE_INDEX; i++) {
+            if (i != conn_led) {
+                rgb_matrix_set_color(i, RGB_OFF);
+            }
+        }
+        rgb_matrix_set_color(conn_led, current_rgb.r, current_rgb.g, current_rgb.b);
     }
 }
 
@@ -518,7 +525,10 @@ void bat_num_led(void) {
 
     rgb_required = 1;
 
-    // set color
+    // 1. Turn off Esc (key 0)
+    rgb_matrix_set_color(0, RGB_OFF);
+
+    // 2. Determine battery color
     if (bat_percent <= 15) {
         r = 0xff; g = 0x00; b = 0x00;
     }
@@ -531,13 +541,14 @@ void bat_num_led(void) {
         r = 0x00; g = 0xff; b = 0x00;
     }
 
-    if (bat_percent % 10 == 0) { bat_pct--; }
+    if (bat_percent > 0 && bat_percent % 10 == 0) { bat_pct--; }
 
-    for(uint8_t i=0; i < bat_pct; i++) {
+    // 3. Highlight active battery number keys (1 to bat_pct)
+    for (uint8_t i = 0; i < bat_pct; i++) {
         rgb_matrix_set_color(1 + i, r, g, b);
     }
-    // set percent
 
+    // 4. Set color for the partial / last step
     if (bat_percent % 10 == 0) {
         r = 0x00; g = 0xff; b = 0x00;
     } else if (bat_percent % 10 <= 3) {
@@ -548,8 +559,15 @@ void bat_num_led(void) {
         r = 0x00; g = 0xff; b = 0x00;
     }
 
-    rgb_matrix_set_color(1 + bat_pct, r, g, b);
+    if (bat_pct < 10) {
+        rgb_matrix_set_color(1 + bat_pct, r, g, b);
+    }
 
+    // 5. Turn off remaining unlit number keys and all other keys (up to SIDE_INDEX)
+    // Side LEDs (64 to 73) remain untouched
+    for (uint8_t i = bat_pct + 2; i < SIDE_INDEX; i++) {
+        rgb_matrix_set_color(i, RGB_OFF);
+    }
 }
 
 /**
